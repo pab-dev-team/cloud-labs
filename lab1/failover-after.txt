@@ -1,0 +1,49 @@
+backend-1 остановлен через Ctrl+C
+HTTP/1.1 200 OK
+Server: nginx/1.31.6
+Date: Mon, 07 Dec 2026 15:23:06 GMT
+Content-Type: application/json
+Content-Length: 339
+Connection: keep-alive
+X-Backend-ID: backend-2
+
+HTTP/1.1 200 OK
+Server: nginx/1.31.6
+Date: Mon, 07 Dec 2026 15:23:07 GMT
+Content-Type: application/json
+Content-Length: 339
+Connection: keep-alive
+X-Backend-ID: backend-2
+
+HTTP/1.1 200 OK
+Server: nginx/1.31.6
+Date: Mon, 07 Dec 2026 15:23:08 GMT
+Content-Type: application/json
+Content-Length: 339
+Connection: keep-alive
+X-Backend-ID: backend-2
+
+HTTP/1.1 200 OK
+Server: nginx/1.31.6
+Date: Mon, 07 Dec 2026 15:23:09 GMT
+Content-Type: application/json
+Content-Length: 339
+Connection: keep-alive
+X-Backend-ID: backend-2
+
+HTTP/1.1 200 OK
+Server: nginx/1.31.6
+Date: Mon, 07 Dec 2026 15:23:10 GMT
+Content-Type: application/json
+Content-Length: 339
+Connection: keep-alive
+X-Backend-ID: backend-2
+
+HTTP/1.1 200 OK
+Server: nginx/1.31.6
+Date: Mon, 07 Dec 2026 15:23:11 GMT
+Content-Type: application/json
+Content-Length: 339
+Connection: keep-alive
+X-Backend-ID: backend-2
+
