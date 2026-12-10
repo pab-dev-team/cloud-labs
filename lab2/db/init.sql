@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS recipes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    ingredients TEXT NOT NULL,
+    instructions TEXT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
