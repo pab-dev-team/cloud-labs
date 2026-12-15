@@ -28,3 +28,14 @@ jobs:
         env:
           PYTHONPATH: lab2:lab0/tests
         run: python -m unittest -v test_app.ApiTests
+
+  build:
+    needs: test
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build backend image
+        run: docker build --tag recipes-backend:${{ github.sha }} ./lab2/backend
