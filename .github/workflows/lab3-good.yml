@@ -40,6 +40,17 @@ jobs:
       - name: Build backend image
         run: docker build --tag recipes-backend:${{ github.sha }} ./lab2/backend
 
+      - name: Report HIGH and CRITICAL vulnerabilities
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.77.0 image \
+            --image-src docker \
+            --scanners vuln \
+            --severity HIGH,CRITICAL \
+            --exit-code 0 \
+            recipes-backend:${{ github.sha }}
+            
       - name: Scan backend image for CRITICAL vulnerabilities
         run: |
           docker run --rm \
