@@ -53,7 +53,7 @@ def list_recipes():
 
 def read_recipe():
     if not request.is_json:
-        abort(400, description="Отправьте рецепт в формате JSON.")
+        abort(415, description="Отправьте рецепт в формате JSON.")
 
     data = request.get_json()
     if not isinstance(data, dict):
