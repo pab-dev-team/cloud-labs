@@ -7,7 +7,12 @@ FROM python:3.13.18-slim-trixie
 WORKDIR /app
 COPY --from=builder /opt/venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
-RUN useradd --create-home appuser
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/* \
+    && /usr/local/bin/python -m pip uninstall --yes pip \
+    && /opt/venv/bin/python -m pip uninstall --yes pip \
+    && useradd --create-home appuser
 COPY --chown=appuser:appuser app.py .
 USER appuser
 EXPOSE 5000
