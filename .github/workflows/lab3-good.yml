@@ -79,4 +79,56 @@ jobs:
           docker tag "recipes-backend:$GITHUB_SHA" "$PUBLISHED_IMAGE"
           docker push "$PUBLISHED_IMAGE"
 
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/lab3-ci'
+    runs-on: [self-hosted, macOS, ARM64, lab3-local]
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+      packages: read
+
+    concurrency:
+      group: lab3-local-deploy
+      cancel-in-progress: false
+
+    env:
+      BACKEND_IMAGE: ghcr.io/pab-dev-team/cloud-labs-backend:${{ github.sha }}
+      COMPOSE_PROJECT_NAME: cloud-lab3
+      COMPOSE_FILE: lab2/docker-compose.yml:lab3/deploy.yml
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check Docker
+        run: |
+          docker info --format '{{.OSType}}/{{.Architecture}}'
+          docker compose version
+
+      - name: Log in to GHCR
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$REGISTRY_TOKEN" |
+            docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+
+      - name: Deploy application
+        run: |
+          docker compose --env-file "$HOME/.config/cloud-labs/lab3.env" pull backend
+          docker compose --env-file "$HOME/.config/cloud-labs/lab3.env" up --build --wait --wait-timeout 180
+          docker compose --env-file "$HOME/.config/cloud-labs/lab3.env" ps
+
+      - name: Check deployed API
+        run: |
+          curl --silent --show-error --fail --include \
+            --retry 60 --retry-delay 2 --retry-connrefused \
+            --max-time 10 \
+            http://127.0.0.1:8081/api/recipes
+
+      - name: Log out of GHCR
+        if: always()
+        run: docker logout ghcr.io
+
 
