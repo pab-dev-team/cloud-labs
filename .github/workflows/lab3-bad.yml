@@ -1,0 +1,37 @@
+name: Lab 3 bad pipeline
+
+on:
+  push:
+    branches:
+      - lab3-ci
+    paths:
+      - .github/workflows/lab3-bad.yml
+      - lab2/backend/**
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/pab-dev-team/cloud-labs-backend-bad:latest
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@main
+
+      - name: Build without cache
+        run: docker build --no-cache --tag "$IMAGE" ./lab2/backend
+
+      - name: Log in to GHCR
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$REGISTRY_TOKEN" |
+            docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+
+      - name: Publish unchecked image
+        run: docker push "$IMAGE"
